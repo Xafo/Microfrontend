@@ -90,7 +90,8 @@ public class CampanasTests
         Assert.Equal("N", T(2, "CONTINUIDAD_COBERTURA"));
         Assert.Equal(15000m, h.Cell(2, C("SALARIO")).GetValue<decimal>());
         // Las columnas del área comercial quedan vacías.
-        foreach (var col in new[] { "NUMCERTIFICADO", "COD. RESP. PAGO", "FECHA INCLUSIÓN", "FECMOD", "FECEXC", "CODPUNTOSERVICIO", "AFILIADA" })
+        Assert.Equal(new DateTime(2026, 11, 1), h.Cell(2, C("FECHA INCLUSIÓN")).GetDateTime());   // fechaIngresoPoliza
+        foreach (var col in new[] { "NUMCERTIFICADO", "COD. RESP. PAGO", "FECMOD", "FECEXC", "CODPUNTOSERVICIO", "AFILIADA" })
             Assert.True(h.Cell(2, C(col)).IsEmpty(), col);
 
         // Filas 3-4: dependientes de Ana (TIPOCLIEN D, parentesco elegido, identidad del titular, L/1)
@@ -98,6 +99,7 @@ public class CampanasTests
         Assert.Equal(("L", 1, "0801-1990-00001", "F"), (T(3, "TIPOPERSONA"), h.Cell(3, C("TIPODOC")).GetValue<int>(), T(3, "NUMIDENTIDAD"), T(3, "SEXO")));
         Assert.Equal(new DateTime(2015, 2, 10), h.Cell(3, C("FECNAC")).GetDateTime());
         Assert.True(h.Cell(3, C("SALARIO")).IsEmpty());
+        Assert.Equal(new DateTime(2026, 11, 1), h.Cell(3, C("FECHA INCLUSIÓN")).GetDateTime());   // la del titular
         Assert.Equal(("CARLOS", 3, "M"), (T(4, "PRIMER NOMBRE"), h.Cell(4, C("CODPARENT")).GetValue<int>(), T(4, "SEXO")));
 
         // Fila 5: titular masculino con pasaporte y formulario con continuidad de cobertura
