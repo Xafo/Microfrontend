@@ -8,7 +8,8 @@ namespace Enrolamiento.EnvioCorreos.Api.Campanas;
 /// <summary>
 /// Llena la plantilla de carga masiva (Plantillas/Carga_Masiva.xlsx) según las reglas del área de suscripción:
 /// una fila por asegurado titular (TIPOCLIEN A) y debajo una por cada dependiente (TIPOCLIEN D).
-/// Columnas que completa el área comercial (COD. RESP. PAGO, FECHA INCLUSIÓN, CODPUNTOSERVICIO, AFILIADA) y las
+/// FECHA INCLUSIÓN = fechaIngresoPoliza del titular (también en sus dependientes).
+/// Columnas que completa el área comercial (COD. RESP. PAGO, CODPUNTOSERVICIO, AFILIADA) y las
 /// que van vacías (DIRECCION, NUMCERTIFICADO, FECMOD, FECEXC) no se tocan. Las columnas se ubican por encabezado.
 /// </summary>
 public sealed class GeneradorCargaMasiva(IOptions<CargaMasivaOptions> opciones)
@@ -19,7 +20,7 @@ public sealed class GeneradorCargaMasiva(IOptions<CargaMasivaOptions> opciones)
     [
         "TIPOPROCESO", "PRIMER APELLIDO", "SEGUNDO APELLIDO", "PRIMER NOMBRE", "SEGUNDO NOMBRE", "TIPOCLIEN", "CODPARENT",
         "TIPOPERSONA", "TIPODOC", "NUMIDENTIDAD", "PAISNAC", "FECNAC", "SEXO", "PROFESION", "TELEFONO1", "TELEFONO2",
-        "CONTINUIDAD_COBERTURA", "SALARIO",
+        "FECHA INCLUSION", "CONTINUIDAD_COBERTURA", "SALARIO",
     ];
 
     private static readonly string[] FormatosFecha = ["dd/MM/yyyy", "d/M/yyyy", "yyyy-MM-dd", "yyyy-MM-ddTHH:mm:ss", "dd-MM-yyyy"];
@@ -66,6 +67,7 @@ public sealed class GeneradorCargaMasiva(IOptions<CargaMasivaOptions> opciones)
             Texto(hoja, fila, col["PROFESION"], s.Profesion);
             Texto(hoja, fila, col["TELEFONO1"], s.Celular);
             Texto(hoja, fila, col["TELEFONO2"], s.TelefonoFijo);
+            Fecha(hoja, fila, col["FECHA INCLUSION"], s.FechaIngresoPoliza);
             Texto(hoja, fila, col["CONTINUIDAD_COBERTURA"], continuidad);
             Decimal(hoja, fila, col["SALARIO"], s.SueldoMensual);
             fila++;
@@ -85,6 +87,7 @@ public sealed class GeneradorCargaMasiva(IOptions<CargaMasivaOptions> opciones)
                 Texto(hoja, fila, col["NUMIDENTIDAD"], s.NumeroDocumento);
                 Fecha(hoja, fila, col["FECNAC"], d.FechaNacimiento);
                 Texto(hoja, fila, col["SEXO"], Sexo(d.Genero));
+                Fecha(hoja, fila, col["FECHA INCLUSION"], s.FechaIngresoPoliza);
                 Texto(hoja, fila, col["CONTINUIDAD_COBERTURA"], continuidad);
                 fila++;
             }

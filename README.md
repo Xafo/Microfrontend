@@ -93,9 +93,10 @@ Pestaña **Descargar información de campaña** → se escribe el **ID de la cam
 | SEXO | `sexo` → `F`/`M` | `genero` → `F`/`M` |
 | PROFESION, TELEFONO1, TELEFONO2 | `profesionOficio`, `celular`, `telefonoFijo` | vacío |
 | CONTINUIDAD_COBERTURA | `S` si el formulario está en `CargaMasiva:FormulariosContinuidad` (hoy `SPN-F.GTP-101`), si no `N` | igual que el titular |
+| FECHA INCLUSIÓN | `fechaIngresoPoliza` (fecha) | la del titular |
 | SALARIO | `sueldoMensual` | vacío |
 
-Quedan **vacías**: DIRECCION, NUMCERTIFICADO, FECMOD y FECEXC. Las completa **el área comercial**: COD. RESP. PAGO, FECHA INCLUSIÓN, CODPUNTOSERVICIO y AFILIADA.
+Quedan **vacías**: DIRECCION, NUMCERTIFICADO, FECMOD y FECEXC. Las completa **el área comercial**: COD. RESP. PAGO, CODPUNTOSERVICIO y AFILIADA.
 
 **Configuración (`appsettings.json` → `CargaMasiva`):**
 - `TiposDocumento`: valor de `datos.tipoDocumento` del formulario → `DNI`, `CARNET` o `PASAPORTE`. Hoy está `"1": "DNI", "2": "CARNET", "3": "PASAPORTE"`; **confirmar con el equipo del formulario los códigos de carnet y pasaporte**.

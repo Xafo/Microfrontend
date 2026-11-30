@@ -82,10 +82,10 @@ export function DescargaCampana({ config }: { config: Configuracion }) {
         </p>
         <ul>
           {['TIPOPROCESO (INC)', 'Apellidos y nombres', 'TIPOCLIEN', 'CODPARENT', 'TIPOPERSONA', 'TIPODOC', 'NUMIDENTIDAD', 'PAISNAC',
-            'FECNAC', 'SEXO', 'PROFESION', 'TELEFONO1', 'TELEFONO2', 'CONTINUIDAD_COBERTURA', 'SALARIO'].map((c) => <li key={c}>{c}</li>)}
+            'FECNAC', 'SEXO', 'PROFESION', 'TELEFONO1', 'TELEFONO2', 'FECHA INCLUSIÓN', 'CONTINUIDAD_COBERTURA', 'SALARIO'].map((c) => <li key={c}>{c}</li>)}
         </ul>
         <p className="texto-suave">
-          Quedan vacías para el área comercial: COD. RESP. PAGO, FECHA INCLUSIÓN, CODPUNTOSERVICIO y AFILIADA (además de DIRECCION, NUMCERTIFICADO, FECMOD y FECEXC).
+          Quedan vacías para el área comercial: COD. RESP. PAGO, CODPUNTOSERVICIO y AFILIADA (además de DIRECCION, NUMCERTIFICADO, FECMOD y FECEXC).
         </p>
       </div>
     </section>
